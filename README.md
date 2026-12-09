@@ -31,11 +31,11 @@ Publicar esta aplicación en Streamlit permite explorar de forma dinámica cómo
    
    streamlit run app.py
   
-4. Abre el navegador en `http://localhost:8501` para interactuar con los filtros, métricas, gráficos, validación estadística y hallazgos[cite: 3].
+4. Abre el navegador en `http://localhost:8501` para interactuar con los filtros, métricas, gráficos, validación estadística y hallazgos.
 
 ## Información del autor y curso
 
-* **Estudiante:** Víctor Alfonso Robayo Granados[cite: 5, 14]
-* **Curso:** Programación para el análisis de datos (Código: 203008069 — Grupo 48)[cite: 1, 14]
-* **Universidad:** Universidad Nacional Abierta y a Distancia – UNAD (ECBTI)[cite: 1, 14]
+* **Estudiante:** Víctor Alfonso Robayo Granados
+* **Curso:** Programación para el análisis de datos (Código: 203008069 — Grupo 48)
+* **Universidad:** Universidad Nacional Abierta y a Distancia – UNAD (ECBTI)
 * **Fecha:** Diciembre de 2026
