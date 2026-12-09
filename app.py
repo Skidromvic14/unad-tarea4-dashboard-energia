@@ -195,3 +195,39 @@ st.markdown(
     esquemas de respaldo y capacidad firme acordes con las necesidades del sistema.
     """
 )
+df_base_graficos = df_filtrado if "df_filtrado" in globals() else df
+
+df_fuel_plot = (
+    df_base_graficos.dropna(subset=["fuel1", "capacity_mw"])
+    .groupby("fuel1", as_index=False)["capacity_mw"]
+    .mean()
+    .sort_values("capacity_mw", ascending=True)
+    .tail(8)
+)
+
+st.subheader("Tamaño promedio de una central por tipo de energía")
+fig_fuel, ax_fuel = plt.subplots(figsize=(8, 4))
+ax_fuel.barh(df_fuel_plot["fuel1"], df_fuel_plot["capacity_mw"])
+ax_fuel.set_title("Capacidad promedio por planta según fuente principal (MW)")
+ax_fuel.set_xlabel("Tamaño promedio de planta (MW)")
+ax_fuel.set_ylabel("Fuente de energía")
+plt.tight_layout()
+st.pyplot(fig_fuel)
+plt.close(fig_fuel)
+
+df_anio_plot = df_base_graficos[
+    df_base_graficos["commissioning_year"].notna()
+    & (df_base_graficos["commissioning_year"] >= 1950)
+    & (df_base_graficos["commissioning_year"] <= 2023)
+    & df_base_graficos["capacity_mw"].notna()
+].groupby("commissioning_year", as_index=False)["capacity_mw"].sum()
+
+st.subheader("Nueva potencia incorporada según el año de inicio")
+fig_anio, ax_anio = plt.subplots(figsize=(8, 4))
+ax_anio.plot(df_anio_plot["commissioning_year"], df_anio_plot["capacity_mw"])
+ax_anio.set_title("Potencia instalada de plantas agrupada por año de operación")
+ax_anio.set_xlabel("Año de inicio de operación")
+ax_anio.set_ylabel("Potencia instalada (MW)")
+plt.tight_layout()
+st.pyplot(fig_anio)
+plt.close(fig_anio)
